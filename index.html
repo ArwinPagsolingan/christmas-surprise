@@ -17,174 +17,275 @@
 body {
     min-height: 100vh;
     font-family: Georgia, serif;
-    background: radial-gradient(circle at top, #286047, #09271f 75%);
     color: white;
     text-align: center;
     overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at top, #a7192d 0%, #710c20 55%, #35000c 100%);
 }
+
+/* GOLDEN LIGHTS */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.lights span {
+    color: #ffe8a0;
+    font-size: 19px;
+    animation: twinkle 1.5s infinite alternate;
+    text-shadow: 0 0 15px gold;
+}
+
+.lights span:nth-child(even) {
+    animation-delay: 0.7s;
+}
+
+/* SANTA AND REINDEER */
+
+.santa-track {
+    position: fixed;
+    top: 95px;
+    left: -380px;
+    z-index: 6;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: santaFly 17s linear infinite;
+}
+
+.santa {
+    font-size: 48px;
+    display: inline-block;
+    filter: drop-shadow(0 0 10px gold);
+}
+
+@keyframes santaFly {
+    0% {
+        left: -380px;
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-18px);
+    }
+    50% {
+        transform: translateY(0);
+    }
+    75% {
+        transform: translateY(-15px);
+    }
+    100% {
+        left: 110%;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN CONTENT */
 
 .container {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 40px 20px;
+    padding: 75px 18px 35px;
     position: relative;
 }
 
 .stars {
-    color: #ffe9a8;
-    font-size: 24px;
+    color: #ffe5a0;
+    font-size: 25px;
     letter-spacing: 12px;
-    animation: glow 2s infinite alternate;
+    animation: twinkle 2s infinite alternate;
 }
 
 h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    color: #ffe5a0;
-    margin: 20px 0;
-    text-shadow: 0 0 20px #ffc857;
+    font-size: clamp(2.7rem, 8vw, 5.5rem);
+    color: #ffe6a0;
+    margin: 20px 0 12px;
+    text-shadow: 0 0 15px #ffc44d, 0 0 40px #d89c31;
 }
 
 .subtitle {
+    color: #fff0d0;
     font-size: 1.2rem;
-    color: #f7e9c2;
     margin-bottom: 20px;
 }
 
 .tree {
-    font-size: 115px;
+    font-size: 110px;
     margin: 10px 0;
-    animation: bounce 3s infinite ease-in-out;
-    filter: drop-shadow(0 0 20px #ffd36b);
+    animation: treeGlow 3s infinite alternate;
+    filter: drop-shadow(0 0 20px gold);
 }
 
 /* FAMILY PHOTO */
 
 .family-photo {
     width: 100%;
-    max-width: 470px;
+    max-width: 440px;
     margin: 20px auto 30px;
+    padding: 10px;
+    background: linear-gradient(135deg, #fff1bd, #c18b2e, #fff0a8);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(255,215,100,0.5);
 }
 
 .family-photo img {
     width: 100%;
-    height: auto;
     max-height: 520px;
     object-fit: cover;
-    border: 6px solid #d7a94b;
-    border-radius: 22px;
-    box-shadow: 0 0 30px rgba(255,215,120,0.5);
+    display: block;
+    border-radius: 15px;
 }
 
 .family-photo p {
-    margin-top: 15px;
-    color: #ffe5a0;
+    color: #58101b;
     font-size: 1.15rem;
     font-style: italic;
+    padding: 13px 5px 5px;
 }
 
 /* GREETING CARD */
 
 .card {
-    max-width: 650px;
+    max-width: 680px;
     width: 100%;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,220,150,0.5);
-    border-radius: 20px;
-    padding: 35px 25px;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 35px rgba(255,215,120,0.15);
+    padding: 38px 26px;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.16),
+        rgba(255,255,255,0.05)
+    );
+    border: 1px solid rgba(255,220,150,0.65);
+    box-shadow: 0 0 40px rgba(255,210,100,0.18);
+    backdrop-filter: blur(10px);
 }
 
 .card h2 {
-    color: #ffe5a0;
-    margin-bottom: 20px;
-    font-size: 1.8rem;
+    color: #ffe4a0;
+    font-size: 2rem;
+    margin-bottom: 22px;
 }
 
 .card p {
-    line-height: 1.9;
-    font-size: 1.05rem;
-    color: #fff8e9;
+    color: #fff7e8;
+    font-size: 1.08rem;
+    line-height: 2;
 }
 
 .signature {
-    margin-top: 25px;
-    color: #ffdf91;
+    color: #ffe5a0;
     font-size: 1.5rem;
     font-style: italic;
-}
-
-/* BUTTON */
-
-button {
     margin-top: 25px;
-    padding: 14px 28px;
-    border: none;
-    border-radius: 30px;
-    background: #d7a94b;
-    color: #173a2b;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
+    line-height: 1.8;
 }
 
-button:hover {
-    background: #ffe5a0;
-    transform: scale(1.05);
+/* CHRISTMAS GIFT */
+
+.gift-section {
+    margin-top: 30px;
+}
+
+.gift {
+    font-size: 75px;
+    cursor: pointer;
+    display: inline-block;
+    animation: giftBounce 1.5s infinite;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+.gift:hover {
+    transform: scale(1.2);
+}
+
+.gift-label {
+    color: #ffe7a5;
+    margin-top: 8px;
 }
 
 #surprise {
     display: none;
-    margin-top: 25px;
-    color: #ffe5a0;
+    margin-top: 20px;
+    color: #ffe6a0;
     font-size: 1.2rem;
-    line-height: 1.8;
+    line-height: 1.9;
+    animation: reveal 1s ease;
 }
 
 /* FOOTER */
 
 footer {
-    margin-top: 35px;
-    color: #c9d9c9;
-    font-size: 0.9rem;
+    margin-top: 40px;
+    color: #f5d9c0;
     line-height: 1.8;
+    font-size: 0.95rem;
 }
 
-/* FALLING SNOW */
+/* SNOW */
 
 .snow {
     position: fixed;
-    top: -10px;
+    top: -20px;
     color: white;
     pointer-events: none;
-    animation: fall linear infinite;
     z-index: 5;
+    animation: snowfall linear forwards;
 }
 
-@keyframes fall {
+@keyframes snowfall {
     to {
-        transform: translateY(110vh);
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
     }
 }
 
-@keyframes glow {
-    from { opacity: 0.6; }
+@keyframes twinkle {
+    from { opacity: 0.45; }
     to { opacity: 1; }
 }
 
-@keyframes bounce {
+@keyframes treeGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes giftBounce {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-12px); }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
     .container {
-        padding: 30px 15px;
+        padding-top: 115px;
+    }
+
+    .santa-track {
+        top: 75px;
+    }
+
+    .santa {
+        font-size: 37px;
     }
 
     .tree {
@@ -192,13 +293,41 @@ footer {
     }
 
     .card {
-        padding: 25px 18px;
+        padding: 28px 18px;
+    }
+
+    .card h2 {
+        font-size: 1.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .santa-track {
+        animation-duration: 35s;
     }
 }
 </style>
 </head>
 
 <body>
+
+<!-- GOLDEN CHRISTMAS LIGHTS -->
+<div class="lights">
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+</div>
+
+<!-- MOVING SANTA AND REINDEER -->
+<div class="santa-track">
+    <div class="santa">
+        🦌 🦌 🦌 🛷 🎅
+    </div>
+</div>
 
 <div class="container">
 
@@ -207,7 +336,7 @@ footer {
     <h1>Merry Christmas!</h1>
 
     <p class="subtitle">
-        A little Christmas wish from our family to yours ❤️
+        From Our Family to Yours ❤️
     </p>
 
     <div class="tree">🎄</div>
@@ -215,31 +344,41 @@ footer {
     <!-- FAMILY PHOTO -->
     <div class="family-photo">
 
-        <!-- Replace family.jpg with your uploaded photo filename -->
-        <img src="family.jpg" alt="The Pagsolingan Family">
+        <!-- Upload your picture as family.jpg -->
+        <img src="family.jpg"
+             alt="The Pagsolingan Family">
 
         <p>Our Family, Our Greatest Blessing ❤️</p>
 
     </div>
 
-    <!-- CHRISTMAS MESSAGE -->
+    <!-- CHRISTMAS GREETING -->
     <div class="card">
 
         <h2>Warmest Christmas Wishes!</h2>
 
         <p>
-            May this Christmas bring you and your family
-            endless happiness, love, peace, and blessings.
+            Christmas is a time for love, joy,
+            and making beautiful memories with
+            the people who make life special.
+
             <br><br>
 
-            May your homes be filled with laughter,
-            your hearts with joy, and your lives with
-            beautiful memories.
+            May your home be filled with laughter,
+            your hearts with happiness, and your
+            lives with endless blessings.
+
             <br><br>
 
-            Thank you for being part of our lives.
-            Wishing you a wonderful Christmas
-            and a Happy New Year!
+            To our dear friends, thank you for being
+            part of our journey. May this Christmas
+            bring you peace, good health, and
+            countless reasons to smile.
+
+            <br><br>
+
+            Wishing you and your family a wonderful
+            Christmas and a prosperous New Year!
         </p>
 
         <div class="signature">
@@ -248,62 +387,93 @@ footer {
             The Pagsolingan Family
         </div>
 
-        <button onclick="showSurprise()">
-            🎁 Open Your Christmas Surprise
-        </button>
+        <!-- INTERACTIVE GIFT -->
+        <div class="gift-section">
 
-        <div id="surprise">
-            ✨ Sending you warm hugs, happiness,
-            and lots of love this Christmas! ✨
+            <div class="gift" onclick="openGift()">
+                🎁
+            </div>
 
-            <br><br>
+            <p class="gift-label">
+                Tap the gift to open your Christmas surprise!
+            </p>
 
-            God bless you and your family!
+            <div id="surprise">
+                ✨ Surprise! ✨
+
+                <br><br>
+
+                Sending you love, happiness,
+                warm hugs, and Christmas blessings!
+
+                <br><br>
+
+                May all your wishes come true.
+                God bless you and your family! ❤️
+
+                <br><br>
+
+                🎄 Merry Christmas! 🎄
+            </div>
+
         </div>
 
     </div>
 
     <footer>
-        Made with ❤️ by The Pagsolingan Family
+        Made with ❤️ by
+        <strong>The Pagsolingan Family</strong>
+
         <br>
+
         🎅 Christmas 2026 🎅
+
+        <br>
+
+        May your days be merry and bright!
     </footer>
 
 </div>
 
 <script>
 
-// OPEN CHRISTMAS SURPRISE
-function showSurprise() {
-    document.getElementById("surprise").style.display = "block";
+// OPEN THE CHRISTMAS GIFT
+function openGift() {
+    const surprise = document.getElementById("surprise");
+
+    if (surprise.style.display === "block") {
+        surprise.style.display = "none";
+    } else {
+        surprise.style.display = "block";
+    }
 }
 
-// CREATE FALLING SNOW
+// GENERATE FALLING SNOW
 function createSnow() {
-
     const snow = document.createElement("div");
 
     snow.className = "snow";
-    snow.innerHTML = "❄";
+    snow.innerHTML = Math.random() > 0.5 ? "❄" : "❅";
 
     snow.style.left = Math.random() * 100 + "vw";
 
     snow.style.fontSize =
-        (10 + Math.random() * 15) + "px";
+        (10 + Math.random() * 17) + "px";
 
-    snow.style.opacity = Math.random();
+    snow.style.opacity = Math.random() * 0.8 + 0.2;
 
     snow.style.animationDuration =
-        (4 + Math.random() * 6) + "s";
+        (5 + Math.random() * 7) + "s";
 
     document.body.appendChild(snow);
 
     setTimeout(() => {
         snow.remove();
-    }, 10000);
+    }, 12000);
 }
 
-setInterval(createSnow, 180);
+// START SNOWFALL
+setInterval(createSnow, 250);
 
 </script>
 
